@@ -44,7 +44,7 @@ const testimonials = [
         logo: "/assets/imgs/brands/brands-1/logo-1.png",
         link: "https://sarthakjainca.com",
         review:
-            "Pintu has been associated with FAST Education for nearly 3 years, handling our design, academic content workflow and managing our Graphic Designing & DTP section. He has created Notes, Question Banks, Drone Charts, Thumbnails and creatives across our brands like FAST Edu, ProVidhya, and FAST Career. He also designed my personal portfolio website with great professional presentation and consistency.",
+            "Pintu managed our design workflow and DTP section at FAST Education for 3 years — creating Notes, Question Banks, Drone Charts, creatives, and my personal portfolio website with great consistency and professional presentation.",
     },
     {
         name: "Shilpi Jain",
@@ -53,7 +53,7 @@ const testimonials = [
         logo: "/assets/imgs/brands/brands-1/logo-6.png",
         link: "#",
         review:
-            "Pintu has worked with us on academic and creative requirements for Taxhub Edu and Vidhyantar. He designed CA and CMA study materials, Question Banks, and institute branding. He has a great knack for converting complex academic content into clean, student-friendly and professional designs.",
+            "Pintu designed CA & CMA study materials, Question Banks, and branding for Taxhub Edu. He has a great knack for turning complex academic topics into clean, student-friendly visual layouts.",
     },
     {
         name: "CA Divyanshu Banzal",
@@ -62,7 +62,7 @@ const testimonials = [
         logo: "/assets/imgs/brands/brands-1/logo-4.png",
         link: "#",
         review:
-            "Pintu built our brand identity from scratch — logo, social media creatives and graphic content. He also worked on CA Final Audit and CMA Final study materials, designing structured Notes and Question Banks with great turnaround time and creativity.",
+            "Pintu built our brand identity from scratch — logo, social media creatives, and study materials. He delivered structured CA & CMA Final Notes and Question Banks with remarkable speed and creativity.",
     },
     {
         name: "CA Aman Agarwal",
@@ -71,7 +71,7 @@ const testimonials = [
         logo: "",
         link: "#",
         review:
-            "I worked with Pintu on the design and presentation of CA Final Audit study material. He structured and presented professional-course content with great consistency and attention to detail. A dependable resource for study-material design.",
+            "Pintu structured and designed our CA Final Audit study materials with great consistency and attention to detail. A highly dependable designer for professional-course publications.",
     },
     {
         name: "CS Poonam Makhija",
@@ -80,7 +80,7 @@ const testimonials = [
         logo: "",
         link: "#",
         review:
-            "Pintu worked on the design and presentation of my CS academic books. He translated lengthy professional content into clean, structured and student-friendly layouts that are easy for students to navigate.",
+            "Pintu designed my CS academic books, turning dense professional content into clean, structured layouts that students find intuitive and easy to study.",
     },
     {
         name: "CA Ayush Jain",
@@ -89,7 +89,7 @@ const testimonials = [
         logo: "",
         link: "#",
         review:
-            "Pintu designed my Audit Concept Book and did a great job presenting the academic content in a clear, engaging format. He maintained a professional yet student-friendly approach throughout the book.",
+            "Pintu designed my Audit Concept Book in a clear, engaging format, maintaining a polished professional standard with a student-friendly approach.",
     },
     {
         name: "CS Kirti Chaturvedi",
@@ -98,7 +98,7 @@ const testimonials = [
         logo: "",
         link: "#",
         review:
-            "Pintu worked on the design of my CS Law book with a clear focus on readability and visual hierarchy. He understood the requirements of professional-course students and delivered a very clean, organized layout.",
+            "Pintu designed my CS Law book with sharp visual hierarchy and readability, delivering clean, organized layouts tailored for professional students.",
     },
 ];
 
@@ -119,35 +119,37 @@ export default function Testimonials1() {
                                 <Swiper {...swiperOptions} className="swiper slider-2 pt-2 pb-3">
                                     <div className="swiper-wrapper">
                                         {testimonials.map((item, idx) => (
-                                            <SwiperSlide key={idx}>
-                                                <div className="bg-white card-testimonial-1 p-lg-7 p-md-5 mx-3 mx-md-0 p-4 border-2 rounded-4 position-relative">
-                                                    <div className="mb-6 logo" style={{ minHeight: "35px" }}>
-                                                        {item.logo ? (
-                                                            <img
-                                                                src={item.logo}
-                                                                alt="logo"
-                                                                style={{ filter: "brightness(0) invert(0.7)", maxHeight: "35px" }}
-                                                            />
-                                                        ) : (
-                                                            <div style={{ height: "35px" }} />
-                                                        )}
+                                            <SwiperSlide key={idx} className="h-auto">
+                                                <div className="bg-white card-testimonial-1 p-lg-7 p-md-5 mx-3 mx-md-0 p-4 border-2 rounded-4 position-relative h-100 d-flex flex-column justify-content-between">
+                                                    <div>
+                                                        <div className="mb-6 logo" style={{ minHeight: "35px" }}>
+                                                            {item.logo ? (
+                                                                <img
+                                                                    src={item.logo}
+                                                                    alt="logo"
+                                                                    style={{ filter: "brightness(0) invert(0.7)", maxHeight: "35px" }}
+                                                                />
+                                                            ) : (
+                                                                <div style={{ height: "35px" }} />
+                                                            )}
+                                                        </div>
+                                                        <div className="d-flex mb-5">
+                                                            <i className="ri-star-fill fs-7 text-primary-1" />
+                                                            <i className="ri-star-fill fs-7 text-primary-1" />
+                                                            <i className="ri-star-fill fs-7 text-primary-1" />
+                                                            <i className="ri-star-fill fs-7 text-primary-1" />
+                                                            <i className="ri-star-fill fs-7 text-primary-1" />
+                                                        </div>
+                                                        <h6 className="mb-7">"{item.review}"</h6>
                                                     </div>
-                                                    <div className="d-flex mb-5">
-                                                        <i className="ri-star-fill fs-7 text-primary-1" />
-                                                        <i className="ri-star-fill fs-7 text-primary-1" />
-                                                        <i className="ri-star-fill fs-7 text-primary-1" />
-                                                        <i className="ri-star-fill fs-7 text-primary-1" />
-                                                        <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    </div>
-                                                    <h6 className="mb-7">"{item.review}"</h6>
                                                     <Link
                                                         href={item.link || "#"}
                                                         target={item.link?.startsWith("http") ? "_blank" : "_self"}
-                                                        className="d-flex align-items-center"
+                                                        className="d-flex align-items-center mt-4"
                                                     >
                                                         <img className="icon_65 avatar" src={item.avatar} alt={item.name} />
                                                         <h6 className="ms-2 mb-0">
-                                                            {item.name} <span className="fs-6 fw-regular"> - {item.designation}</span>
+                                                             {item.name} <span className="fs-6 fw-regular"> - {item.designation}</span>
                                                         </h6>
                                                     </Link>
                                                     <div className="position-absolute top-0 end-0 m-5">
