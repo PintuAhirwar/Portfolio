@@ -11,15 +11,19 @@ export default function PortfolioFilter() {
 	const [filterKey, setFilterKey] = useState<string>("*")
 
 	useEffect(() => {
-		if (containerRef.current){
-			imagesLoaded(containerRef.current, () => {
-				isotope.current = new Isotope(containerRef. current!, {
+		if (containerRef.current) {
+			const imgLoad = imagesLoaded(containerRef.current, () => {
+				isotope.current = new Isotope(containerRef.current!, {
 					itemSelector: ".filter-item",
 					percentPosition: true,
 					masonry: {
 						columnWidth: ".filter-item",
 					},
 				})
+			})
+
+			imgLoad.on("always", () => {
+				isotope.current?.layout()
 			})
 		}
 
@@ -43,20 +47,20 @@ export default function PortfolioFilter() {
 
 	return (
 		<>
-
 			<div className="container">
 				<div className="text-start">
 					<div className="button-group filter-button-group filter-menu-active">
 						<button className={activeBtn("*")} onClick={handleFilterKeyChange("*")}>All Projects</button>
+						<button className={activeBtn("notes")} onClick={handleFilterKeyChange("notes")}>Notes Design</button>
 						<button className={activeBtn("webdev")} onClick={handleFilterKeyChange("webdev")}>Web Dev</button>
 						<button className={activeBtn("graphic")} onClick={handleFilterKeyChange("graphic")}>Graphic Design</button>
-						<button className={activeBtn("notes")} onClick={handleFilterKeyChange("notes")}>Notes Design</button>
 						<button className={activeBtn("ui")} onClick={handleFilterKeyChange("ui")}>UI/UX</button>
 					</div>
 				</div>
-				<div className="row masonry-active justify-content-between mt-6" ref = {containerRef}>
+				<div className="row masonry-active justify-content-between mt-6" ref={containerRef}>
 					<div className="grid-sizer" />
-					{/* 1 - Classroom Frontend */}
+
+					{/* 1 - Combined Classroom Project (Frontend + Backend) */}
 					<div className="filter-item col-lg-6 col-12 webdev ui">
 						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
 							<Link href="https://classroom-frontend-24i8.onrender.com" target="_blank">
@@ -65,7 +69,7 @@ export default function PortfolioFilter() {
 							<div className="d-flex align-items-center mt-4">
 								<Link href="https://classroom-frontend-24i8.onrender.com" target="_blank" className="project-card-content">
 									<h3 className="fw-semibold">Classroom — E-Learning Platform</h3>
-									<p>Next.js Frontend — Course Selling Website</p>
+									<p>Next.js Frontend & Django REST Backend — Course Selling</p>
 								</Link>
 								<Link href="https://classroom-frontend-24i8.onrender.com" target="_blank" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
 									<i className="ri-arrow-right-up-line" />
@@ -74,18 +78,18 @@ export default function PortfolioFilter() {
 						</div>
 					</div>
 
-					{/* 2 - Classroom Backend */}
-					<div className="filter-item col-lg-6 col-12 webdev">
+					{/* 2 - Notes Design */}
+					<div className="filter-item col-lg-6 col-12 notes">
 						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
-							<Link href="https://classroom-backend-dvcd.onrender.com/admin/" target="_blank">
-								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/classroombackend.png" alt="Classroom Backend" />
+							<Link href="/work-single">
+								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/notes.png" alt="Notes Design" />
 							</Link>
 							<div className="d-flex align-items-center mt-4">
-								<Link href="https://classroom-backend-dvcd.onrender.com/admin/" target="_blank" className="project-card-content">
-									<h3 className="fw-semibold">Classroom — Backend Dashboard</h3>
-									<p>Django REST API — Student & Course Management</p>
+								<Link href="/work-single" className="project-card-content">
+									<h3 className="fw-semibold">Notes Design — 50+ Notes</h3>
+									<p>Professional Study Notes - for CA|CMA|CS Faculties</p>
 								</Link>
-								<Link href="https://classroom-backend-dvcd.onrender.com/admin/" target="_blank" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
+								<Link href="/work-single" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
 									<i className="ri-arrow-right-up-line" />
 								</Link>
 							</div>
@@ -113,15 +117,15 @@ export default function PortfolioFilter() {
 					{/* 4 - Leads Dashboard */}
 					<div className="filter-item col-lg-6 col-12 webdev">
 						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
-							<Link href="/work-single">
+							<Link href="/work">
 								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/leadcode.png" alt="Leads Dashboard" />
 							</Link>
 							<div className="d-flex align-items-center mt-4">
-								<Link href="/work-single" className="project-card-content">
+								<Link href="/work" className="project-card-content">
 									<h3 className="fw-semibold">Leads Management Dashboard</h3>
 									<p>User Register/Login — Lead Count & Backend Panel</p>
 								</Link>
-								<Link href="/work-single" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
+								<Link href="/work" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
 									<i className="ri-arrow-right-up-line" />
 								</Link>
 							</div>
@@ -164,23 +168,6 @@ export default function PortfolioFilter() {
 						</div>
 					</div>
 
-					{/* 7 - Notes Design */}
-					<div className="filter-item col-lg-6 col-12 notes">
-						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
-							<Link href="/work-single">
-								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/notes.png" alt="Notes Design" />
-							</Link>
-							<div className="d-flex align-items-center mt-4">
-								<Link href="/work-single" className="project-card-content">
-									<h3 className="fw-semibold">Notes Design — 50+ Notes</h3>
-									<p>Professional Study Notes — FAST Education, Indore</p>
-								</Link>
-								<Link href="/work-single" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
-									<i className="ri-arrow-right-up-line" />
-								</Link>
-							</div>
-						</div>
-					</div>
 				</div>
 			</div>
 		</>

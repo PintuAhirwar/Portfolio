@@ -1,27 +1,40 @@
 "use client"
 import Link from "next/link"
-import { useState } from "react"
-
+import { useState, useEffect } from "react"
 
 export default function Contact1({ selectedService = "" }: { selectedService?: string }) {
 	const [submitted, setSubmitted] = useState(false)
+	const [loading, setLoading] = useState(false)
+	const [subject, setSubject] = useState(selectedService || "")
+
+	useEffect(() => {
+		if (selectedService) {
+			setSubject(selectedService)
+		}
+	}, [selectedService])
 
 	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault()
+		setLoading(true)
 		const form = e.currentTarget
 		const data = new FormData(form)
 
-		await fetch("https://formspree.io/f/xjgdpqro", {
-			method: "POST",
-			body: data,
-			headers: { Accept: "application/json" }
-		})
-
-		setSubmitted(true)
+		try {
+			await fetch("https://formspree.io/f/xjgdpqro", {
+				method: "POST",
+				body: data,
+				headers: { Accept: "application/json" }
+			})
+			setSubmitted(true)
+		} catch (err) {
+			console.error("Failed to submit form:", err)
+		} finally {
+			setLoading(false)
+		}
 	}
+
 	return (
 		<>
-
 			<section id="contact" className="section-contact-1 bg-900 position-relative pt-150 pb-lg-250 pb-150 overflow-hidden">
 				<div className="container position-relative z-1">
 					<h3 className="ds-3 mt-3 mb-3 text-primary-1">Get in touch</h3>
@@ -33,15 +46,15 @@ export default function Contact1({ selectedService = "" }: { selectedService?: s
 					<div className="row mt-8">
 						<div className="col-lg-4 d-flex flex-column">
 							<div className="d-flex align-items-center mb-4 position-relative d-inline-flex">
-    <div className="bg-white icon-flip position-relative icon-shape icon-xxl border-linear-2 border-2 rounded-4">
-        <i className="ri-whatsapp-line text-primary-1 fs-26" />
-    </div>
-    <div className="ps-3">
-        <span className="text-400 fs-5">WhatsApp</span>
-        <h6 className="mb-0">+91 7879766536</h6>
-    </div>
-    <Link href="https://wa.me/917879766536?text=Hi%20Pintu%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" className="position-absolute top-0 start-0 w-100 h-100" />
-</div>
+								<div className="bg-white icon-flip position-relative icon-shape icon-xxl border-linear-2 border-2 rounded-4">
+									<i className="ri-whatsapp-line text-primary-1 fs-26" />
+								</div>
+								<div className="ps-3">
+									<span className="text-400 fs-5">WhatsApp</span>
+									<h6 className="mb-0">+91 7879766536</h6>
+								</div>
+								<Link href="https://wa.me/917879766536?text=Hi%20Pintu%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" className="position-absolute top-0 start-0 w-100 h-100" />
+							</div>
 							<div className="d-flex align-items-center mb-4 position-relative d-inline-flex">
 								<div className="bg-white icon-flip position-relative icon-shape icon-xxl border-linear-2 border-2 rounded-4">
 									<i className="ri-phone-fill text-primary-1 fs-26" />
@@ -80,13 +93,13 @@ export default function Contact1({ selectedService = "" }: { selectedService?: s
 									<span className="text-400 fs-5">Address</span>
 									<h6 className="mb-0">Indore, Madhya Pradesh, India</h6>
 								</div>
-								<Link href="https://maps.google.com/maps?q=Indore,Madhya+Pradesh" className="position-absolute top-0 start-0 w-100 h-100" />
+								<Link href="https://maps.google.com/maps?q=Indore,Madhya+Pradesh" target="_blank" className="position-absolute top-0 start-0 w-100 h-100" />
 							</div>
 						</div>
 						<div className="col-lg-7 offset-lg-1 ps-lg-0 pt-5 pt-lg-0">
 							<div className="position-relative">
 								<div className="position-relative z-2">
-									<h3>Leave a messge</h3>
+									<h3>Leave a message</h3>
 									{submitted ? (
 										<div className="text-center py-5">
 											<i className="ri-checkbox-circle-fill text-primary-1" style={{ fontSize: "60px" }} />
@@ -111,22 +124,30 @@ export default function Contact1({ selectedService = "" }: { selectedService?: s
 													<input type="email" className="form-control border rounded-3" id="email" name="email" placeholder="contact@gmail.com" required />
 												</div>
 												<div className="col-md-6">
-													<label className="mb-1 mt-3 text-dark" htmlFor="phone">Your phone <span className="text-primary-1">*</span></label>
+													<label className="mb-1 mt-3 text-dark" htmlFor="phone">Your phone <span className="text-400 fs-7">(Optional)</span></label>
 													<input type="text" className="form-control border rounded-3" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" />
 												</div>
 												<div className="col-md-6">
 													<label className="mb-1 mt-3 text-dark" htmlFor="subject">Subject <span className="text-primary-1">*</span></label>
-													<input type="text" className="form-control border rounded-3" id="subject" name="subject" placeholder="I want to contact for...." value={selectedService || ""}
-    onChange={(e) => {}} required />
+													<input 
+														type="text" 
+														className="form-control border rounded-3" 
+														id="subject" 
+														name="subject" 
+														placeholder="I want to contact for...." 
+														value={subject}
+														onChange={(e) => setSubject(e.target.value)} 
+														required 
+													/>
 												</div>
 												<div className="col-12">
 													<label className="mb-1 mt-3 text-dark" htmlFor="message">Message <span className="text-primary-1">*</span></label>
 													<textarea className="form-control border rounded-3 pb-10" id="message" name="message" placeholder="Your message here...." required />
 												</div>
 												<div className="col-12">
-													<button type="submit" className="btn btn-gradient mt-3">
-														Send Message
-														<i className="ri-arrow-right-up-line" />
+													<button type="submit" className="btn btn-gradient mt-3" disabled={loading}>
+														{loading ? "Sending..." : "Send Message"}
+														<i className="ri-arrow-right-up-line ms-2" />
 													</button>
 												</div>
 											</div>
@@ -144,7 +165,6 @@ export default function Contact1({ selectedService = "" }: { selectedService?: s
 					</div>
 				</div>
 			</section>
-
 		</>
 	)
 }

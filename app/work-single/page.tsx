@@ -89,7 +89,7 @@ const notesGallery = [
         faculty: "CA Divyanshu Banzal",
         course: "CMA",
         count: 9,
-        subjects: ["Audit Concept Book", "Entrepreniorship Concept Book"],
+        subjects: ["Audit Concept Book", "Entrepreneurship Concept Book"],
     },
     {
         faculty: "CS Poonam Makhija",
@@ -99,13 +99,23 @@ const notesGallery = [
     },
 ];
 
-// Social media creatives, category wise
-// images named 1.jpg, 2.jpg ... inside each category's folder
+// Social media creatives, category wise with accurate filenames
 const socialGallery = [
-    { category: "Thumbnails", count: 16 },
-    { category: "Instagram Posts", count: 4 },
-    { category: "Banners", count: 3 },
-    { category: "Product Images", count: 8 },
+    { 
+        category: "Thumbnails", 
+        folder: "thumbnails",
+        images: Array.from({ length: 16 }, (_, i) => `${i + 1}.jpg`) 
+    },
+    { 
+        category: "Banners", 
+        folder: "Banners",
+        images: ["1.jpg", "2.webp", "3.webp"] 
+    },
+    { 
+        category: "Product Images", 
+        folder: "product-images",
+        images: Array.from({ length: 8 }, (_, i) => `${i + 1}.jpg`) 
+    },
 ];
 
 const gallerySwiperProps = {
@@ -217,12 +227,12 @@ export default function WorkSingle() {
                                             <h6 className="fw-semibold mb-3">{group.category}</h6>
                                             <Swiper {...gallerySwiperProps} className="gallery-swiper pb-6">
                                                 <div className="swiper-wrapper">
-                                                    {Array.from({ length: group.count }).map((_, i) => (
+                                                    {group.images.map((fileName, i) => (
                                                         <SwiperSlide key={i}>
                                                             <div className="zoom-img rounded-3 overflow-hidden position-relative shadow" style={imageShadowStyle}>
                                                                 <img
                                                                     className="w-100 rounded-3"
-                                                                    src={`/assets/imgs/work/social/${slugify(group.category)}/${i + 1}.jpg`}
+                                                                    src={`/assets/imgs/work/social/${group.folder}/${fileName}`}
                                                                     alt={`${group.category} ${i + 1}`}
                                                                 />
                                                             </div>

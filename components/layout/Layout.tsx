@@ -5,9 +5,9 @@ import BackToTop from "../elements/BackToTop";
 import DataBg from "../elements/DataBg";
 import ImageHoverEffects from "../elements/ImageHoverEffects";
 import Breadcrumb from "./Breadcrumb";
-import MobileMenu from "./MobileMenu";
 import Footer1 from "./footer/Footer1";
 import Header1 from "./header/Header1";
+import NeonCursor from "../elements/NeonCursor";
 
 interface LayoutProps {
     headerStyle?: Number;
@@ -112,9 +112,9 @@ export default function Layout({ headerStyle, footerStyle, breadcrumbTitle, chil
             <AddClassBody />
             <DataBg />
             <ImageHoverEffects />
+            <NeonCursor />
             {!headerStyle && <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isOffCanvas={isOffCanvas} handleOffCanvas={handleOffCanvas} />}
             {headerStyle == 1 ? <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isOffCanvas={isOffCanvas} handleOffCanvas={handleOffCanvas} /> : null}
-            <MobileMenu isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} />
 
             <main className="main">
                 {breadcrumbTitle && <Breadcrumb breadcrumbTitle={breadcrumbTitle} />}

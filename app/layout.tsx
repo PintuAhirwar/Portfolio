@@ -27,8 +27,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Pintu - Devops & Designing Portfolio",
-    description: "Pintu - Devops & Designing Portfolio",
+    title: "Pintu Ahirwar — Full Stack Developer & Creative Designer",
+    description: "Portfolio of Pintu Ahirwar — Full Stack Developer building real-world web applications with Django & Next.js, and Graphic & Notes Designer with 3+ years experience and 50+ published study notes.",
+    keywords: ["Pintu Ahirwar", "Full Stack Developer", "Next.js", "Django", "Graphic Designer", "Notes Designer", "Indore Developer"],
 };
 
 export default function RootLayout({

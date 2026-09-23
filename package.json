@@ -12,6 +12,7 @@
         "gsap": "^3.12.5",
         "imagesloaded": "^5.0.0",
         "isotope-layout": "^3.0.6",
+        "motion": "^13.4.1",
         "next": "16.1.1",
         "react": "^19.2.0",
         "react-countup": "^6.5.3",

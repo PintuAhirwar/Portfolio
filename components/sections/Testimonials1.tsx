@@ -32,8 +32,75 @@ const swiperOptions = {
     },
     pagination: {
         el: ".swiper-pagination",
+        clickable: true,
     },
 };
+
+const testimonials = [
+    {
+        name: "CA Sarthak Jain",
+        designation: "FAST Education",
+        avatar: "/assets/imgs/testimonials/testimonials-1/sarthak.png",
+        logo: "/assets/imgs/brands/brands-1/logo-1.png",
+        link: "https://sarthakjainca.com",
+        review:
+            "Pintu has been associated with FAST Education for nearly 3 years, handling our design, academic content workflow and managing our Graphic Designing & DTP section. He has created Notes, Question Banks, Drone Charts, Thumbnails and creatives across our brands like FAST Edu, ProVidhya, and FAST Career. He also designed my personal portfolio website with great professional presentation and consistency.",
+    },
+    {
+        name: "Shilpi Jain",
+        designation: "Founder, TAXHUB Edu & Vidyanter",
+        avatar: "/assets/imgs/testimonials/testimonials-1/shilpi.png",
+        logo: "/assets/imgs/brands/brands-1/logo-6.png",
+        link: "#",
+        review:
+            "Pintu has worked with us on academic and creative requirements for Taxhub Edu and Vidhyantar. He designed CA and CMA study materials, Question Banks, and institute branding. He has a great knack for converting complex academic content into clean, student-friendly and professional designs.",
+    },
+    {
+        name: "CA Divyanshu Banzal",
+        designation: "Founder, The Rapid Learner",
+        avatar: "/assets/imgs/testimonials/testimonials-1/divyanshu.png",
+        logo: "/assets/imgs/brands/brands-1/logo-4.png",
+        link: "#",
+        review:
+            "Pintu built our brand identity from scratch — logo, social media creatives and graphic content. He also worked on CA Final Audit and CMA Final study materials, designing structured Notes and Question Banks with great turnaround time and creativity.",
+    },
+    {
+        name: "CA Aman Agarwal",
+        designation: "Founder, Aman Agarwal Classes",
+        avatar: "/assets/imgs/testimonials/testimonials-1/aman.png",
+        logo: "",
+        link: "#",
+        review:
+            "I worked with Pintu on the design and presentation of CA Final Audit study material. He structured and presented professional-course content with great consistency and attention to detail. A dependable resource for study-material design.",
+    },
+    {
+        name: "CS Poonam Makhija",
+        designation: "CS Educator & Author",
+        avatar: "/assets/imgs/testimonials/testimonials-1/poonam.png",
+        logo: "",
+        link: "#",
+        review:
+            "Pintu worked on the design and presentation of my CS academic books. He translated lengthy professional content into clean, structured and student-friendly layouts that are easy for students to navigate.",
+    },
+    {
+        name: "CA Ayush Jain",
+        designation: "Chartered Accountant",
+        avatar: "/assets/imgs/testimonials/testimonials-1/ayush.png",
+        logo: "",
+        link: "#",
+        review:
+            "Pintu designed my Audit Concept Book and did a great job presenting the academic content in a clear, engaging format. He maintained a professional yet student-friendly approach throughout the book.",
+    },
+    {
+        name: "CS Kirti Chaturvedi",
+        designation: "CS Educator & Author",
+        avatar: "/assets/imgs/testimonials/testimonials-1/kirti.png",
+        logo: "",
+        link: "#",
+        review:
+            "Pintu worked on the design of my CS Law book with a clear focus on readability and visual hierarchy. He understood the requirements of professional-course students and delivered a very clean, organized layout.",
+    },
+];
 
 export default function Testimonials1() {
     return (
@@ -51,110 +118,52 @@ export default function Testimonials1() {
                             <div className="row mt-8">
                                 <Swiper {...swiperOptions} className="swiper slider-2 pt-2 pb-3">
                                     <div className="swiper-wrapper">
-                                        {/* prettier-ignore */}
-                                        {/* Review 1 - CA Sarthak Jain */}
-                                        <SwiperSlide>
-                                            <div className="bg-white card-testimonial-1 p-lg-7 p-md-5 mx-3 mx-md-0 p-4 border-2 rounded-4 position-relative">
-                                                <div className="mb-6 logo">
-                                                    <img
-                                                        src="/assets/imgs/brands/brands-1/logo-1.png"
-                                                        alt="logo"
-                                                        style={{ filter: "brightness(0) invert(0.7)" }}
-                                                    />
+                                        {testimonials.map((item, idx) => (
+                                            <SwiperSlide key={idx}>
+                                                <div className="bg-white card-testimonial-1 p-lg-7 p-md-5 mx-3 mx-md-0 p-4 border-2 rounded-4 position-relative">
+                                                    <div className="mb-6 logo" style={{ minHeight: "35px" }}>
+                                                        {item.logo ? (
+                                                            <img
+                                                                src={item.logo}
+                                                                alt="logo"
+                                                                style={{ filter: "brightness(0) invert(0.7)", maxHeight: "35px" }}
+                                                            />
+                                                        ) : (
+                                                            <div style={{ height: "35px" }} />
+                                                        )}
+                                                    </div>
+                                                    <div className="d-flex mb-5">
+                                                        <i className="ri-star-fill fs-7 text-primary-1" />
+                                                        <i className="ri-star-fill fs-7 text-primary-1" />
+                                                        <i className="ri-star-fill fs-7 text-primary-1" />
+                                                        <i className="ri-star-fill fs-7 text-primary-1" />
+                                                        <i className="ri-star-fill fs-7 text-primary-1" />
+                                                    </div>
+                                                    <h6 className="mb-7">"{item.review}"</h6>
+                                                    <Link
+                                                        href={item.link || "#"}
+                                                        target={item.link?.startsWith("http") ? "_blank" : "_self"}
+                                                        className="d-flex align-items-center"
+                                                    >
+                                                        <img className="icon_65 avatar" src={item.avatar} alt={item.name} />
+                                                        <h6 className="ms-2 mb-0">
+                                                            {item.name} <span className="fs-6 fw-regular"> - {item.designation}</span>
+                                                        </h6>
+                                                    </Link>
+                                                    <div className="position-absolute top-0 end-0 m-5">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width={52} height={52} viewBox="0 0 52 52" fill="none">
+                                                            <g clipPath="url(#clip0_551_13914)">
+                                                                <path d="M0 29.7144H11.1428L3.71422 44.5715H14.8571L22.2857 29.7144V7.42871H0V29.7144Z" fill="#D1D5DB" />
+                                                                <path d="M29.7148 7.42871V29.7144H40.8577L33.4291 44.5715H44.5719L52.0005 29.7144V7.42871H29.7148Z" fill="#D1D5DB" />
+                                                            </g>
+                                                            <defs><clipPath><rect width={52} height={52} fill="white" /></clipPath></defs>
+                                                        </svg>
+                                                    </div>
                                                 </div>
-                                                <div className="d-flex mb-5">
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                </div>
-                                                <h6 className="mb-7">"Pintu designed my entire CA portfolio website with a very clean and professional look. He understood exactly what I needed and delivered beyond expectations."</h6>
-                                                <Link href="https://sarthakjainca.com" target="_blank" className="d-flex align-items-center">
-                                                    <img className="icon_65 avatar" src="/assets/imgs/testimonials/testimonials-1/avatar-1.png" alt="CA Sarthak Jain" />
-                                                    <h6 className="ms-2 mb-0">CA Sarthak Jain <span className="fs-6 fw-regular"> - Chartered Accountant, Indore</span></h6>
-                                                </Link>
-                                                <div className="position-absolute top-0 end-0 m-5">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width={52} height={52} viewBox="0 0 52 52" fill="none">
-                                                        <g clipPath="url(#clip0_551_13914)">
-                                                            <path d="M0 29.7144H11.1428L3.71422 44.5715H14.8571L22.2857 29.7144V7.42871H0V29.7144Z" fill="#D1D5DB" />
-                                                            <path d="M29.7148 7.42871V29.7144H40.8577L33.4291 44.5715H44.5719L52.0005 29.7144V7.42871H29.7148Z" fill="#D1D5DB" />
-                                                        </g>
-                                                        <defs><clipPath><rect width={52} height={52} fill="white" /></clipPath></defs>
-                                                    </svg>
-                                                </div>
-                                            </div>
-                                        </SwiperSlide>
-
-                                        {/* Review 2 - Shilpi Jain */}
-                                        <SwiperSlide>
-                                            <div className="bg-white card-testimonial-1 p-lg-7 p-md-5 mx-3 mx-md-0 p-4 border-2 rounded-4 position-relative">
-                                                <div className="mb-6 logo">
-                                                    <img
-                                                        src="/assets/imgs/brands/brands-1/logo-6.png"
-                                                        alt="logo"
-                                                        style={{ filter: "brightness(0) invert(0.7)" }}
-                                                    />
-                                                </div>
-                                                <div className="d-flex mb-5">
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                </div>
-                                                <h6 className="mb-7">"The study notes Pintu designed for our students are exceptional — well-structured, visually engaging and easy to understand. Our students absolutely love them."</h6>
-                                                <Link href="#" className="d-flex align-items-center">
-                                                    <img className="icon_65 avatar" src="/assets/imgs/testimonials/testimonials-1/avatar-2.png" alt="Shilpi Jain" />
-                                                    <h6 className="ms-2 mb-0">Shilpi Jain <span className="fs-6 fw-regular"> - Founder, TAXHUB Edu & Vidyanter</span></h6>
-                                                </Link>
-                                                <div className="position-absolute top-0 end-0 m-5">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width={52} height={52} viewBox="0 0 52 52" fill="none">
-                                                        <g clipPath="url(#clip0_551_13914)">
-                                                            <path d="M0 29.7144H11.1428L3.71422 44.5715H14.8571L22.2857 29.7144V7.42871H0V29.7144Z" fill="#D1D5DB" />
-                                                            <path d="M29.7148 7.42871V29.7144H40.8577L33.4291 44.5715H44.5719L52.0005 29.7144V7.42871H29.7148Z" fill="#D1D5DB" />
-                                                        </g>
-                                                        <defs><clipPath><rect width={52} height={52} fill="white" /></clipPath></defs>
-                                                    </svg>
-                                                </div>
-                                            </div>
-                                        </SwiperSlide>
-
-                                        {/* Review 3 - Divyanshu Banzal */}
-                                        <SwiperSlide>
-                                            <div className="bg-white card-testimonial-1 p-lg-7 p-md-5 mx-3 mx-md-0 p-4 border-2 rounded-4 position-relative">
-                                                <div className="mb-6 logo">
-                                                    <img
-                                                        src="/assets/imgs/brands/brands-1/logo-4.png"
-                                                        alt="logo"
-                                                        style={{ filter: "brightness(0) invert(0.5)" }} />
-                                                </div>
-                                                <div className="d-flex mb-5">
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-primary-1" />
-                                                    <i className="ri-star-fill fs-7 text-500" />
-                                                </div>
-                                                <h6 className="mb-7">"Pintu built our brand identity from scratch — logo, social media creatives and graphic content. His creativity and quick turnaround time made the whole process smooth and enjoyable."</h6>
-                                                <Link href="#" className="d-flex align-items-center">
-                                                    <img className="icon_65 avatar" src="/assets/imgs/testimonials/testimonials-1/avatar-3.png" alt="Divyanshu Banzal" />
-                                                    <h6 className="ms-2 mb-0">Divyanshu Banzal <span className="fs-6 fw-regular"> - Founder, The Rapid Learner</span></h6>
-                                                </Link>
-                                                <div className="position-absolute top-0 end-0 m-5">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width={52} height={52} viewBox="0 0 52 52" fill="none">
-                                                        <g clipPath="url(#clip0_551_13914)">
-                                                            <path d="M0 29.7144H11.1428L3.71422 44.5715H14.8571L22.2857 29.7144V7.42871H0V29.7144Z" fill="#D1D5DB" />
-                                                            <path d="M29.7148 7.42871V29.7144H40.8577L33.4291 44.5715H44.5719L52.0005 29.7144V7.42871H29.7148Z" fill="#D1D5DB" />
-                                                        </g>
-                                                        <defs><clipPath><rect width={52} height={52} fill="white" /></clipPath></defs>
-                                                    </svg>
-                                                </div>
-                                            </div>
-                                        </SwiperSlide>
-
+                                            </SwiperSlide>
+                                        ))}
                                     </div>
-                                    <div className="swiper-pagination" />
+                                    <div className="swiper-pagination mt-4 position-relative" />
                                     <div className="text-center mt-8 position-relative z-3"></div>
                                 </Swiper>
                             </div>
