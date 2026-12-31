@@ -60,7 +60,25 @@ export default function PortfolioFilter() {
 				<div className="row masonry-active justify-content-between mt-6" ref={containerRef}>
 					<div className="grid-sizer" />
 
-					{/* 1 - Combined Classroom Project (Frontend + Backend) */}
+					{/* 1 - TeleQuiz AI */}
+					<div className="filter-item col-lg-6 col-12 webdev ui">
+						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
+							<Link href="https://telequizai.in" target="_blank">
+								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/telequizai.png" alt="TeleQuiz AI" />
+							</Link>
+							<div className="d-flex align-items-center mt-4">
+								<Link href="https://telequizai.in" target="_blank" className="project-card-content">
+									<h3 className="fw-semibold">TeleQuiz AI — Quiz Automation</h3>
+									<p>Next.js & Telegram Bot API — PDF/Excel to Quiz Polls</p>
+								</Link>
+								<Link href="https://telequizai.in" target="_blank" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
+									<i className="ri-arrow-right-up-line" />
+								</Link>
+							</div>
+						</div>
+					</div>
+
+					{/* 2 - Combined Classroom Project (Frontend + Backend) */}
 					<div className="filter-item col-lg-6 col-12 webdev ui">
 						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
 							<Link href="https://classroom-frontend-24i8.onrender.com" target="_blank">
@@ -78,7 +96,7 @@ export default function PortfolioFilter() {
 						</div>
 					</div>
 
-					{/* 2 - Notes Design */}
+					{/* 3 - Notes Design */}
 					<div className="filter-item col-lg-6 col-12 notes">
 						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
 							<Link href="/work-single">
@@ -90,24 +108,6 @@ export default function PortfolioFilter() {
 									<p>Professional Study Notes - for CA|CMA|CS Faculties</p>
 								</Link>
 								<Link href="/work-single" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
-									<i className="ri-arrow-right-up-line" />
-								</Link>
-							</div>
-						</div>
-					</div>
-
-					{/* 3 - CA Sarthak Jain Portfolio */}
-					<div className="filter-item col-lg-6 col-12 webdev ui">
-						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
-							<Link href="https://sarthakjainca.com" target="_blank">
-								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/sj.png" alt="Sarthak Jain CA" />
-							</Link>
-							<div className="d-flex align-items-center mt-4">
-								<Link href="https://sarthakjainca.com" target="_blank" className="project-card-content">
-									<h3 className="fw-semibold">sarthakjainca.com</h3>
-									<p>Portfolio Website — CA Sarthak Jain, Indore</p>
-								</Link>
-								<Link href="https://sarthakjainca.com" target="_blank" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
 									<i className="ri-arrow-right-up-line" />
 								</Link>
 							</div>
@@ -150,7 +150,25 @@ export default function PortfolioFilter() {
 						</div>
 					</div>
 
-					{/* 6 - Social Media Design */}
+					{/* 6 - CA Sarthak Jain Portfolio */}
+					<div className="filter-item col-lg-6 col-12 webdev ui">
+						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
+							<Link href="https://sarthakjainca.com" target="_blank">
+								<img className="rounded-3 w-100 zoom-img" src="/assets/imgs/projects/projects-1/sj.png" alt="Sarthak Jain CA" />
+							</Link>
+							<div className="d-flex align-items-center mt-4">
+								<Link href="https://sarthakjainca.com" target="_blank" className="project-card-content">
+									<h3 className="fw-semibold">sarthakjainca.com</h3>
+									<p>Portfolio Website — CA Sarthak Jain, Indore</p>
+								</Link>
+								<Link href="https://sarthakjainca.com" target="_blank" className="project-card-icon icon-shape ms-auto icon-md rounded-circle">
+									<i className="ri-arrow-right-up-line" />
+								</Link>
+							</div>
+						</div>
+					</div>
+
+					{/* 7 - Social Media Design */}
 					<div className="filter-item col-lg-6 col-12 graphic">
 						<div className="project-item rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white">
 							<Link href="/work-single">

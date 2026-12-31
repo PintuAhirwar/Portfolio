@@ -32,42 +32,42 @@ export default function Work() {
                                 <div className="card-scroll mt-8">
                                     <div className="cards">
 
-{/* 6 - Notes Design */}
-                                        <div className="card-custom" data-index={6}>
+                                        {/* 1 - TeleQuiz AI */}
+                                        <div className="card-custom" data-index={0}>
                                             <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
                                                 <div className="card__image-container zoom-img position-relative">
-                                                    <img className="card__image" src="/assets/imgs/work/notes.png" alt="Notes Design" />
-                                                    <Link href="/work-single" className="card-image-overlay position-absolute start-0 end-0 w-100 h-100" />
+                                                    <img className="card__image" src="/assets/imgs/work/telequizai.png" alt="TeleQuiz AI" />
+                                                    <Link href="https://telequizai.in" target="_blank" className="card-image-overlay position-absolute start-0 end-0 w-100 h-100" />
                                                 </div>
                                                 <div className="card__content px-md-4 px-3">
                                                     <div className="card__title d-md-flex align-items-center mb-0 mb-lg-2">
-                                                        <Link href="/work-single" className="card_title_link">
-                                                            <p className="text-primary-1 mb-0 mb-md-2">NOTES DESIGN</p>
-                                                            <h3 className="fw-semibold">Notes Design — 50+ Notes</h3>
+                                                        <Link href="https://telequizai.in" target="_blank" className="card_title_link">
+                                                            <p className="text-primary-1 mb-0 mb-md-2">WEB DEVELOPMENT & UI/UX</p>
+                                                            <h3 className="fw-semibold">TeleQuiz AI — Quiz Automation</h3>
                                                         </Link>
-                                                        <Link href="/work-single" className="card-icon d-none d-md-inline-flex border text-dark border-dark icon-shape ms-auto icon-md rounded-circle">
+                                                        <Link href="https://telequizai.in" target="_blank" className="card-icon d-none d-md-inline-flex border text-dark border-dark icon-shape ms-auto icon-md rounded-circle">
                                                             <i className="ri-arrow-right-up-line" />
                                                         </Link>
                                                     </div>
-                                                    <p className="text-300 mb-lg-auto mb-md-4 mb-3">Designed 50+ professional study notes with clean layouts, visual hierarchy, icons and structured content — making complex topics easy to understand and retain for students.</p>
+                                                    <p className="text-300 mb-lg-auto mb-md-4 mb-3">An AI-powered platform for educators and test-prep creators to extract MCQs from text-based PDFs or Excel (.xlsx) sheets, edit questions in an inline review table (with Hindi & regional language support), and publish or schedule native anonymous quiz polls directly to Telegram channels.</p>
                                                     <div className="d-md-flex content">
                                                         <p className="mb-0 fs-7 text-dark text-uppercase w-40">Client</p>
-                                                        <p className="mb-0 card__description text-300 fs-6">Freelance</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">Personal Product / SaaS</p>
                                                     </div>
                                                     <div className="d-md-flex content">
-                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Duration</p>
-                                                        <p className="mb-0 card__description text-300 fs-6">2022 — Present</p>
+                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Status</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">Completed & Live</p>
                                                     </div>
                                                     <div className="d-md-flex content">
                                                         <p className="mb-0 fs-7 text-dark text-uppercase w-40">Tools</p>
-                                                        <p className="mb-0 card__description text-300 fs-6">InDesign, Photoshop, Illustrator, Canva, CorelDraw</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">Next.js, Tailwind CSS, Telegram Bot API</p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {/* Combined - Classroom Project (Frontend + Backend) */}
-                                        <div className="card-custom" data-index={0}>
+                                        {/* 2 - Combined Classroom Project (Frontend + Backend) */}
+                                        <div className="card-custom" data-index={1}>
                                             <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
                                                 <div className="card__image-container zoom-img position-relative">
                                                     <img className="card__image" src="/assets/imgs/work/back.png" alt="Classroom" />
@@ -114,41 +114,41 @@ export default function Work() {
                                             </div>
                                         </div>
 
-                                        {/* 2 - sarthakjainca.com */}
+                                        {/* 3 - Notes Design */}
                                         <div className="card-custom" data-index={2}>
                                             <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
                                                 <div className="card__image-container zoom-img position-relative">
-                                                    <img className="card__image" src="/assets/imgs/work/sj.png" alt="Sarthak Jain CA" />
-                                                    <Link href="https://sarthakjainca.com" target="_blank" className="card-image-overlay position-absolute start-0 end-0 w-100 h-100" />
+                                                    <img className="card__image" src="/assets/imgs/work/notes.png" alt="Notes Design" />
+                                                    <Link href="/work-single" className="card-image-overlay position-absolute start-0 end-0 w-100 h-100" />
                                                 </div>
                                                 <div className="card__content px-md-4 px-3">
                                                     <div className="card__title d-md-flex align-items-center mb-0 mb-lg-2">
-                                                        <Link href="https://sarthakjainca.com" target="_blank" className="card_title_link">
-                                                            <p className="text-primary-1 mb-0 mb-md-2">WEB DESIGN & DEVELOPMENT</p>
-                                                            <h3 className="fw-semibold">sarthakjainca.com</h3>
+                                                        <Link href="/work-single" className="card_title_link">
+                                                            <p className="text-primary-1 mb-0 mb-md-2">NOTES DESIGN</p>
+                                                            <h3 className="fw-semibold">Notes Design — 50+ Notes</h3>
                                                         </Link>
-                                                        <Link href="https://sarthakjainca.com" target="_blank" className="card-icon d-none d-md-inline-flex border text-dark border-dark icon-shape ms-auto icon-md rounded-circle">
+                                                        <Link href="/work-single" className="card-icon d-none d-md-inline-flex border text-dark border-dark icon-shape ms-auto icon-md rounded-circle">
                                                             <i className="ri-arrow-right-up-line" />
                                                         </Link>
                                                     </div>
-                                                    <p className="text-300 mb-lg-auto mb-md-4 mb-3">Professional portfolio website designed and developed for CA Sarthak Jain, Indore. Clean, minimal layout with service showcase, contact form and mobile responsive design.</p>
+                                                    <p className="text-300 mb-lg-auto mb-md-4 mb-3">Designed 50+ professional study notes with clean layouts, visual hierarchy, icons and structured content — making complex topics easy to understand and retain for students.</p>
                                                     <div className="d-md-flex content">
                                                         <p className="mb-0 fs-7 text-dark text-uppercase w-40">Client</p>
-                                                        <p className="mb-0 card__description text-300 fs-6">CA Sarthak Jain, Indore</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">Freelance</p>
                                                     </div>
                                                     <div className="d-md-flex content">
-                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Status</p>
-                                                        <p className="mb-0 card__description text-300 fs-6">Completed & Live</p>
+                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Duration</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">2022 — Present</p>
                                                     </div>
                                                     <div className="d-md-flex content">
                                                         <p className="mb-0 fs-7 text-dark text-uppercase w-40">Tools</p>
-                                                        <p className="mb-0 card__description text-300 fs-6">HTML, CSS, JavaScript, Photoshop</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">InDesign, Photoshop, Illustrator, Canva, CorelDraw</p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {/* 3 - Leads Dashboard */}
+                                        {/* 4 - Leads Dashboard */}
                                         <div className="card-custom" data-index={3}>
                                             <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
                                                 <div className="card__image-container zoom-img position-relative">
@@ -182,7 +182,7 @@ export default function Work() {
                                             </div>
                                         </div>
 
-                                        {/* 4 - FAST Education */}
+                                        {/* 5 - FAST Education */}
                                         <div className="card-custom" data-index={4}>
                                             <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
                                                 <div className="card__image-container zoom-img position-relative">
@@ -216,8 +216,42 @@ export default function Work() {
                                             </div>
                                         </div>
 
-                                        {/* 5 - Social Media */}
+                                        {/* 6 - sarthakjainca.com */}
                                         <div className="card-custom" data-index={5}>
+                                            <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
+                                                <div className="card__image-container zoom-img position-relative">
+                                                    <img className="card__image" src="/assets/imgs/work/sj.png" alt="Sarthak Jain CA" />
+                                                    <Link href="https://sarthakjainca.com" target="_blank" className="card-image-overlay position-absolute start-0 end-0 w-100 h-100" />
+                                                </div>
+                                                <div className="card__content px-md-4 px-3">
+                                                    <div className="card__title d-md-flex align-items-center mb-0 mb-lg-2">
+                                                        <Link href="https://sarthakjainca.com" target="_blank" className="card_title_link">
+                                                            <p className="text-primary-1 mb-0 mb-md-2">WEB DESIGN & DEVELOPMENT</p>
+                                                            <h3 className="fw-semibold">sarthakjainca.com</h3>
+                                                        </Link>
+                                                        <Link href="https://sarthakjainca.com" target="_blank" className="card-icon d-none d-md-inline-flex border text-dark border-dark icon-shape ms-auto icon-md rounded-circle">
+                                                            <i className="ri-arrow-right-up-line" />
+                                                        </Link>
+                                                    </div>
+                                                    <p className="text-300 mb-lg-auto mb-md-4 mb-3">Professional portfolio website designed and developed for CA Sarthak Jain, Indore. Clean, minimal layout with service showcase, contact form and mobile responsive design.</p>
+                                                    <div className="d-md-flex content">
+                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Client</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">CA Sarthak Jain, Indore</p>
+                                                    </div>
+                                                    <div className="d-md-flex content">
+                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Status</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">Completed & Live</p>
+                                                    </div>
+                                                    <div className="d-md-flex content">
+                                                        <p className="mb-0 fs-7 text-dark text-uppercase w-40">Tools</p>
+                                                        <p className="mb-0 card__description text-300 fs-6">HTML, CSS, JavaScript, Photoshop</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* 7 - Social Media */}
+                                        <div className="card-custom" data-index={6}>
                                             <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
                                                 <div className="card__image-container zoom-img position-relative">
                                                     <img className="card__image" src="/assets/imgs/work/graphic.png" alt="Social Media" />
